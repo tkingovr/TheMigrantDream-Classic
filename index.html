@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>The Migrant Dream - An American Story RPG</title>
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- PWA -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#1a1a2e">
+
+    <!-- iOS -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="The Migrant Dream">
+    <link rel="icon" type="image/svg+xml" href="icons/icon-192.svg">
+
+    <!-- Android -->
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="application-name" content="The Migrant Dream">
+
+    <!-- SEO & Social -->
+    <meta name="description" content="An RPG about the immigrant experience in America. Survive, work, find your path to citizenship, and chase the American dream!">
+    <meta name="keywords" content="game, rpg, satire, immigration, politics">
+
+    <!-- Disable phone number detection -->
+    <meta name="format-detection" content="telephone=no">
+</head>
+<body>
+    <div id="game-container">
+        <!-- Title Screen -->
+        <div id="title-screen" class="screen active">
+            <div class="title-content">
+                <h1 class="game-title">THE MIGRANT DREAM</h1>
+                <p class="subtitle">An American Story RPG</p>
+                <div class="title-art">
+                    <div class="statue-liberty">🗽</div>
+                    <div class="warning-text">💫 Against All Odds 💫</div>
+                </div>
+                <div class="menu-buttons">
+                    <button id="classic-game-btn" class="menu-btn primary">New Game</button>
+                    <button id="continue-btn" class="menu-btn" disabled>Continue</button>
+                    <button id="about-btn" class="menu-btn">About</button>
+                </div>
+                <p class="disclaimer">Experience the journey of chasing the American dream</p>
+            </div>
+        </div>
+
+        <!-- Character Creation -->
+        <div id="character-screen" class="screen">
+            <div class="screen-content">
+                <h2>Create Your Character</h2>
+                <div class="form-group">
+                    <label for="char-name">Name:</label>
+                    <input type="text" id="char-name" placeholder="Enter your name" maxlength="20">
+                </div>
+                <div class="form-group">
+                    <label for="char-origin">Country of Origin:</label>
+                    <select id="char-origin">
+                        <option value="mexico">Mexico 🇲🇽</option>
+                        <option value="guatemala">Guatemala 🇬🇹</option>
+                        <option value="india">India 🇮🇳</option>
+                        <option value="china">China 🇨🇳</option>
+                        <option value="nigeria">Nigeria 🇳🇬</option>
+                        <option value="syria">Syria 🇸🇾</option>
+                        <option value="philippines">Philippines 🇵🇭</option>
+                        <option value="haiti">Haiti 🇭🇹</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Background (Choose One):</label>
+                    <div class="background-options">
+                        <button class="background-btn" data-bg="worker">
+                            <span class="bg-icon">👷</span>
+                            <span class="bg-name">Laborer</span>
+                            <span class="bg-bonus">+2 Strength, +1 Endurance</span>
+                        </button>
+                        <button class="background-btn" data-bg="scholar">
+                            <span class="bg-icon">📚</span>
+                            <span class="bg-name">Scholar</span>
+                            <span class="bg-bonus">+2 Intelligence, +1 Charisma</span>
+                        </button>
+                        <button class="background-btn" data-bg="hustler">
+                            <span class="bg-icon">🎲</span>
+                            <span class="bg-name">Hustler</span>
+                            <span class="bg-bonus">+2 Luck, +1 Stealth</span>
+                        </button>
+                        <button class="background-btn" data-bg="survivor">
+                            <span class="bg-icon">🏃</span>
+                            <span class="bg-name">Survivor</span>
+                            <span class="bg-bonus">+2 Stealth, +1 Endurance</span>
+                        </button>
+                    </div>
+                </div>
+                <button id="start-game-btn" class="menu-btn primary" disabled>Begin Your Journey</button>
+            </div>
+        </div>
+
+        <!-- Main game screen -->
+        <div id="menu-screen" class="screen">
+            <!-- Top Stats Bar -->
+            <div id="stats-bar">
+                <div class="stat-item">
+                    <span class="stat-icon">💵</span>
+                    <span id="money-display">$0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-icon">❤️</span>
+                    <span id="health-display">100</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-icon">⚡</span>
+                    <span id="energy-display">100</span>
+                </div>
+                <div class="stat-item heat-stat">
+                    <span class="stat-icon">🔥</span>
+                    <span id="heat-display">0%</span>
+                </div>
+            </div>
+
+            <!-- Day/Location Bar -->
+            <div id="location-bar">
+                <span id="day-display">Day 1</span>
+                <span id="location-display">📍 Border Town</span>
+                <span id="status-badge" class="status-undocumented">Undocumented</span>
+            </div>
+
+            <!-- Main Content Area -->
+            <div id="main-content">
+                <div id="narrative-box">
+                    <p id="narrative-text">Welcome to America, land of opportunity... and challenges.</p>
+                </div>
+
+                <div id="action-area">
+                    <!-- Dynamic content goes here -->
+                </div>
+            </div>
+
+            <!-- Bottom Navigation -->
+            <nav id="bottom-nav">
+                <button class="nav-btn" data-action="location">
+                    <span class="nav-icon">🗺️</span>
+                    <span class="nav-label">Travel</span>
+                </button>
+                <button class="nav-btn" data-action="work">
+                    <span class="nav-icon">💼</span>
+                    <span class="nav-label">Work</span>
+                </button>
+                <button class="nav-btn" data-action="quests">
+                    <span class="nav-icon">📜</span>
+                    <span class="nav-label">Quests</span>
+                </button>
+                <button class="nav-btn" data-action="inventory">
+                    <span class="nav-icon">🎒</span>
+                    <span class="nav-label">Items</span>
+                </button>
+                <button class="nav-btn" data-action="menu">
+                    <span class="nav-icon">⚙️</span>
+                    <span class="nav-label">Menu</span>
+                </button>
+            </nav>
+        </div>
+
+        <!-- Event/Dialog Modal -->
+        <div id="modal-overlay" class="hidden">
+            <div id="modal-content">
+                <div id="modal-header">
+                    <span id="modal-icon">⚠️</span>
+                    <h3 id="modal-title">Event</h3>
+                </div>
+                <div id="modal-body">
+                    <p id="modal-text"></p>
+                </div>
+                <div id="modal-choices">
+                    <!-- Dynamic choices -->
+                </div>
+            </div>
+        </div>
+
+        <!-- News Ticker -->
+        <div id="news-ticker" class="hidden">
+            <div class="ticker-content">
+                <span id="ticker-text"></span>
+            </div>
+            <button id="ticker-close">✕</button>
+        </div>
+
+        <!-- Toast Notifications -->
+        <div id="toast-container"></div>
+
+        <!-- About Screen -->
+        <div id="about-screen" class="screen">
+            <div class="screen-content">
+                <h2>About The Migrant Dream</h2>
+                <div class="about-text">
+                    <p><strong>A Satirical RPG Experience</strong></p>
+                    <p>This game is a work of political satire and social commentary. All characters,
+                    events, and situations are fictional and meant to highlight issues around:</p>
+                    <ul>
+                        <li>Immigration policy and its human impact</li>
+                        <li>Late-stage capitalism and economic inequality</li>
+                        <li>Fake news and media manipulation</li>
+                        <li>Political corruption and power</li>
+                        <li>The immigrant experience in America</li>
+                    </ul>
+                    <p class="warning">⚠️ Contains mature themes, dark humor, and political content.</p>
+                    <p>This is a game - not a political statement or endorsement of any real-world actions.</p>
+                </div>
+                <button id="back-to-menu" class="menu-btn">Back to Menu</button>
+            </div>
+        </div>
+
+        <!-- Endgame Screen -->
+        <div id="endgame-screen" class="screen">
+            <div class="screen-content">
+                <h2 id="endgame-title">Victory!</h2>
+                <div id="endgame-content"></div>
+                <div id="endgame-stats"></div>
+                <button id="play-again-btn" class="menu-btn primary">Play Again</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Game Data and Logic -->
+    <script src="js/data.js"></script>
+    <script src="js/game.js"></script>
+
+    <!-- UI and Main -->
+    <script src="js/ui.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

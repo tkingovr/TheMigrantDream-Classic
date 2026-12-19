@@ -1,0 +1,40 @@
+{
+  "name": "the-migrant-dream",
+  "version": "1.0.1",
+  "description": "A single-player, satirical role-playing game about building a life in America.",
+  "main": "index.html",
+  "scripts": {
+    "start": "npm run build && python3 -m http.server 3000 --bind 127.0.0.1 --directory dist",
+    "build": "node scripts/build.mjs",
+    "android": "npx cap open android",
+    "ios": "npx cap open ios",
+    "sync": "npm run build && cap sync",
+    "build:android": "cd android && ./gradlew assembleDebug",
+    "build:android:release": "cd android && ./gradlew assembleRelease",
+    "run:android": "npx cap run android",
+    "run:ios": "npx cap run ios",
+    "test": "npm run build && node --test tests/*.test.mjs"
+  },
+  "keywords": [
+    "game",
+    "rpg",
+    "satire",
+    "immigration",
+    "mobile"
+  ],
+  "author": "tkingovr",
+  "license": "MIT",
+  "dependencies": {},
+  "devDependencies": {
+    "@capacitor/android": "^6.0.0",
+    "@capacitor/app": "^6.0.0",
+    "@capacitor/cli": "^6.0.0",
+    "@capacitor/core": "^6.0.0",
+    "@capacitor/haptics": "^6.0.0",
+    "@capacitor/ios": "^6.0.0",
+    "@capacitor/splash-screen": "^6.0.0",
+    "@capacitor/status-bar": "^6.0.0",
+    "typescript": "^5.6.3"
+  },
+  "private": true
+}

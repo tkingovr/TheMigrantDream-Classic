@@ -1,0 +1,24 @@
+{
+  "name": "The Migrant Dream - An American Story RPG",
+  "short_name": "Migrant Dream",
+  "description": "An RPG about the immigrant experience in America. Survive, work, find your path to citizenship, and chase the American dream!",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#1a1a2e",
+  "theme_color": "#1a1a2e",
+  "orientation": "portrait",
+  "scope": "./",
+  "lang": "en",
+  "dir": "ltr",
+  "categories": [
+    "games",
+    "entertainment"
+  ],
+  "icons": [
+    {
+      "src": "icons/icon-192.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

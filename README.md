@@ -1,8 +1,18 @@
-# The Migrant Dream
+# The Migrant Dream · Classic
+
+**[Play now at themigrantdream.com](https://themigrantdream.com/)** · Free in your browser on mobile or desktop. Your progress stays in this browser.
 
 You arrive in a new country with $50. Do you take another shift, pay for a place to sleep, or travel to a city with better opportunities? Each choice changes how much time, money and energy you have for the next one.
 
 This is the original, menu-driven edition of *The Migrant Dream*. It is a single-player browser RPG with eight origins, four backgrounds, mentors, a rival and multiple routes to citizenship. The story uses political satire and depicts discrimination, violence and other mature themes. Its events and immigration rules are fictional.
+
+## A first day in Border Town
+
+| [Start the game](https://themigrantdream.com/) | Choose a background | Plan your route | Meet Tío Ramon |
+| --- | --- | --- | --- |
+| [![Classic title screen with New Game](docs/screenshots/title.jpg)](https://themigrantdream.com/) | ![Lina chooses the Scholar background](docs/screenshots/character.jpg) | ![Travel options from Border Town with $50 left](docs/screenshots/border-town.jpg) | ![Tío Ramon offers advice and three ways to respond](docs/screenshots/ramon.jpg) |
+
+Screenshots from [the live game](https://themigrantdream.com/). Select an image to see it full size, or select the title screen to play.
 
 ## Play locally
 
